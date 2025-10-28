@@ -63,7 +63,7 @@ public class CustomerRestServiceIntegrationTest {
         System.out.println(result[0]);
 
         assertEquals(1, result.length);
-        assertTrue(customer.getName().equals(result[0].getName()), "First name not equal");
+        assertTrue(customer.getName().equals(result[0].getName()), "Name not equal");
         assertTrue(customer.getEmail().equals(result[0].getEmail()), "Email not equal");
         assertTrue(customer.getPhoneNumber().equals(result[0].getPhoneNumber()), "Phone number not equal");
     }
@@ -85,17 +85,30 @@ public class CustomerRestServiceIntegrationTest {
     @Order(4)
     public void testCustomerValidation() {
     	Customer customer1 = new Customer();
-//		customer1.setName("Test");
+		customer1.setName("!@#");
 		customer1.setEmail("valid@email.com");
 		customer1.setPhoneNumber("1113335557");
         given().
                 contentType(ContentType.JSON).
-                body("").
+                body(customer1).
         when()
                 .post().
         then().
                 statusCode(400).
                 body("reasons.phoneNumber", containsString("must start with 0")).
-                and().body("reasons.name", containsString("size must be between 1 and 50"));
+                and().body("reasons.name", containsString("non-empty alphabetical string"));
+    }
+    
+    @Test
+    @Order(5)
+    public void testEmptyCustomerValidation() {
+    	Customer customer1 = new Customer();
+        given().
+                contentType(ContentType.JSON).
+                body(customer1).
+        when()
+                .post().
+        then().
+                statusCode(400);
     }
 }
