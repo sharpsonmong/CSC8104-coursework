@@ -14,7 +14,6 @@ import javax.persistence.Table;
 import javax.persistence.UniqueConstraint;
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotEmpty;
-import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
 
@@ -45,18 +44,17 @@ public class Customer implements Serializable{
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator="cust_seq")
     private Long id;
     
-    @NotNull
+    @NotEmpty
     @Size(min = 1, max = 50)
-    @Pattern(regexp = "[A-Za-z]+", message = "Name must be non-empty alphabetical string less than 50 characters in length")
+    @Pattern(regexp = "[A-Za-z \']+", message = "Name must be non-empty alphabetical string less than 50 characters in length")
     @Column(name = "name")
     private String name;
     
-    @NotNull
     @NotEmpty
     @Email(message = "The email address must be in the format of name@domain.com")
     private String email;
     
-    @NotNull
+    @NotEmpty
     @Pattern(regexp = "^0[0-9]{10}$", message = "Phone Number must start with 0 and contains only digits and is 11 characters")
     @Column(name = "phone_number")
     private String phoneNumber;

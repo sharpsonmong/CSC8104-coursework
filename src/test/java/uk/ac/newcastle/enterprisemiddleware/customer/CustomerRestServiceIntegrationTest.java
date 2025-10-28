@@ -83,24 +83,6 @@ public class CustomerRestServiceIntegrationTest {
     
     @Test
     @Order(4)
-    public void testCustomerValidation() {
-    	Customer customer1 = new Customer();
-		customer1.setName("!@#");
-		customer1.setEmail("valid@email.com");
-		customer1.setPhoneNumber("1113335557");
-        given().
-                contentType(ContentType.JSON).
-                body(customer1).
-        when()
-                .post().
-        then().
-                statusCode(400).
-                body("reasons.phoneNumber", containsString("must start with 0")).
-                and().body("reasons.name", containsString("non-empty alphabetical string"));
-    }
-    
-    @Test
-    @Order(5)
     public void testEmptyCustomerValidation() {
     	Customer customer1 = new Customer();
         given().
@@ -109,6 +91,47 @@ public class CustomerRestServiceIntegrationTest {
         when()
                 .post().
         then().
-                statusCode(400);
+                statusCode(400).
+                body("reasons.phoneNumber", containsString("must not be empty")).
+            	and().body("reasons.email", containsString("must not be empty")).
+            	and().body("reasons.name", containsString("must not be empty"));
+    }
+    
+    @Test
+    @Order(5)
+    public void testCustomerValidation() {
+    	Customer customer1 = new Customer();
+    	customer1.setName("!@#");
+    	customer1.setEmail("email.com");
+    	customer1.setPhoneNumber("1113335557");
+    	given().
+    	contentType(ContentType.JSON).
+    	body(customer1).
+    	when()
+    	.post().
+    	then().
+    	statusCode(400).
+    	body("reasons.phoneNumber", containsString("must start with 0")).
+    	and().body("reasons.email", containsString("must be in the format of name@domain.com")).
+    	and().body("reasons.name", containsString("non-empty alphabetical string"));
+    }
+    
+    @Test
+    @Order(6)
+    public void testCustomerValidation2() {
+    	Customer customer1 = new Customer();
+    	customer1.setName("abcde".repeat(11));
+    	customer1.setEmail("dxchgjhj");
+    	customer1.setPhoneNumber("0sds13335557");
+    	given().
+    	contentType(ContentType.JSON).
+    	body(customer1).
+    	when()
+    	.post().
+    	then().
+    	statusCode(400).
+    	body("reasons.phoneNumber", containsString("contains only digits")).
+    	and().body("reasons.email", containsString("must be in the format of name@domain.com")).
+    	and().body("reasons.name", containsString("size must be between 1 and 50"));
     }
 }
