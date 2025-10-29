@@ -47,6 +47,10 @@ public class CustomerService {
         return crud.findByEmail(email);
     }
 	
+    public Customer findById(Long id) {
+    	return crud.findById(id);
+    }
+    
     /**
      * <p>Writes the provided Customer object to the application database.<p/>
      *

@@ -24,6 +24,17 @@ public class CustomerRepository {
     EntityManager em;
 
     /**
+     * <p>Returns a single Customer object, specified by a Long id.<p/>
+     *
+     * @param id The id field of the Customer to be returned
+     * @return The Customer with the specified id
+     */
+    public Customer findById(Long id) {
+    	// TODO Auto-generated method stub
+    	return em.find(Customer.class, id);
+    }
+
+    /**
      * <p>Returns a List of all persisted {@link Customer} objects, sorted alphabetically by name.</p>
      *
      * @return List of Customer objects
@@ -65,4 +76,5 @@ public class CustomerRepository {
     	
     	return customer;
     }
+
 }
