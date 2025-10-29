@@ -27,6 +27,16 @@ public class CustomerService {
     CustomerRepository crud;
     
     /**
+     * <p>Returns a single Customer object, specified by a Long id.<p/>
+     *
+     * @param id The id field of the Customer to be returned
+     * @return The Customer with the specified id
+     */
+    public Customer findById(Long id) {
+    	return crud.findById(id);
+    }
+    
+    /**
      * <p>Returns a List of all persisted {@link Customer} objects, sorted alphabetically by name.<p/>
      *
      * @return List of Customer objects
@@ -47,10 +57,6 @@ public class CustomerService {
         return crud.findByEmail(email);
     }
 	
-    public Customer findById(Long id) {
-    	return crud.findById(id);
-    }
-    
     /**
      * <p>Writes the provided Customer object to the application database.<p/>
      *
