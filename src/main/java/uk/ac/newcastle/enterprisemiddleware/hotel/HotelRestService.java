@@ -11,14 +11,17 @@ import javax.transaction.Transactional;
 import javax.validation.ConstraintViolation;
 import javax.validation.ConstraintViolationException;
 import javax.ws.rs.Consumes;
+import javax.ws.rs.DELETE;
 import javax.ws.rs.GET;
 import javax.ws.rs.POST;
 import javax.ws.rs.Path;
+import javax.ws.rs.PathParam;
 import javax.ws.rs.Produces;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
 import org.eclipse.microprofile.openapi.annotations.Operation;
+import org.eclipse.microprofile.openapi.annotations.media.Schema;
 import org.eclipse.microprofile.openapi.annotations.parameters.Parameter;
 import org.eclipse.microprofile.openapi.annotations.responses.APIResponse;
 import org.eclipse.microprofile.openapi.annotations.responses.APIResponses;
@@ -112,5 +115,49 @@ public class HotelRestService {
         log.info("createHotel completed. Hotel = " + hotel);
         return builder.build();
 		    	
+    }
+    
+    /**
+     * <p>Deletes a hotel using the ID provided. If the ID is not present then nothing can be deleted.</p>
+     *
+     * <p>Will return a JAX-RS response with either 204 NO CONTENT or with a map of fields, and related errors.</p>
+     *
+     * @param id The Long parameter value provided as the id of the Hotel to be deleted
+     * @return A Response indicating the outcome of the delete operation
+     */
+    @DELETE
+    @Path("/{id:[0-9]+}")
+    @Operation(description = "Delete a Hotel from the database")
+    @APIResponses(value = {
+            @APIResponse(responseCode = "204", description = "The hotel has been successfully deleted"),
+            @APIResponse(responseCode = "404", description = "Hotel with id not found"),
+            @APIResponse(responseCode = "500", description = "An unexpected error occurred whilst processing the request")
+    })
+    @Transactional
+    public Response deleteHotel(
+            @Parameter(description = "Id of Hotel to be deleted", required = true)
+            @Schema(minimum = "0")
+            @PathParam("id")
+            long id) {
+
+        Response.ResponseBuilder builder;
+
+        Hotel hotel = service.findById(id);
+        if (hotel == null) {
+            // Verify that the hotel exists. Return 404, if not present.
+            throw new RestServiceException("No Hotel with the id " + id + " was found!", Response.Status.NOT_FOUND);
+        }
+
+        try {
+            service.delete(hotel);
+
+            builder = Response.noContent();
+
+        } catch (Exception e) {
+            // Handle generic exceptions
+            throw new RestServiceException(e);
+        }
+        log.info("deleteHotel completed. Hotel = " + hotel);
+        return builder.build();
     }
 }

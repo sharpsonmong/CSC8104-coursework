@@ -11,14 +11,17 @@ import javax.transaction.Transactional;
 import javax.validation.ConstraintViolation;
 import javax.validation.ConstraintViolationException;
 import javax.ws.rs.Consumes;
+import javax.ws.rs.DELETE;
 import javax.ws.rs.GET;
 import javax.ws.rs.POST;
 import javax.ws.rs.Path;
+import javax.ws.rs.PathParam;
 import javax.ws.rs.Produces;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
 import org.eclipse.microprofile.openapi.annotations.Operation;
+import org.eclipse.microprofile.openapi.annotations.media.Schema;
 import org.eclipse.microprofile.openapi.annotations.parameters.Parameter;
 import org.eclipse.microprofile.openapi.annotations.responses.APIResponse;
 import org.eclipse.microprofile.openapi.annotations.responses.APIResponses;
@@ -108,6 +111,50 @@ public class CustomerRestService {
         }
         
         log.info("createCustomer completed. Customer = " + customer);
+        return builder.build();
+    }
+    
+    /**
+     * <p>Deletes a customer using the ID provided. If the ID is not present then nothing can be deleted.</p>
+     *
+     * <p>Will return a JAX-RS response with either 204 NO CONTENT or with a map of fields, and related errors.</p>
+     *
+     * @param id The Long parameter value provided as the id of the Customer to be deleted
+     * @return A Response indicating the outcome of the delete operation
+     */
+    @DELETE
+    @Path("/{id:[0-9]+}")
+    @Operation(description = "Delete a Customer from the database")
+    @APIResponses(value = {
+            @APIResponse(responseCode = "204", description = "The customer has been successfully deleted"),
+            @APIResponse(responseCode = "404", description = "Customer with id not found"),
+            @APIResponse(responseCode = "500", description = "An unexpected error occurred whilst processing the request")
+    })
+    @Transactional
+    public Response deleteCustomer(
+            @Parameter(description = "Id of Customer to be deleted", required = true)
+            @Schema(minimum = "0")
+            @PathParam("id")
+            long id) {
+
+        Response.ResponseBuilder builder;
+
+        Customer customer = service.findById(id);
+        if (customer == null) {
+            // Verify that the customer exists. Return 404, if not present.
+            throw new RestServiceException("No Customer with the id " + id + " was found!", Response.Status.NOT_FOUND);
+        }
+
+        try {
+            service.delete(customer);
+
+            builder = Response.noContent();
+
+        } catch (Exception e) {
+            // Handle generic exceptions
+            throw new RestServiceException(e);
+        }
+        log.info("deleteCustomer completed. Customer = " + customer);
         return builder.build();
     }
 }

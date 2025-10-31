@@ -41,7 +41,7 @@ public class CustomerService {
      *
      * @return List of Customer objects
      */
-    List<Customer> findAllOrderedByName() {
+    public List<Customer> findAllOrderedByName() {
         return crud.findAllOrderedByName();
     }
     
@@ -53,7 +53,7 @@ public class CustomerService {
      * @param email The email field of the Customer to be returned
      * @return The first Customer with the specified email
      */
-    Customer findByEmail(String email) {
+    public Customer findByEmail(String email) {
         return crud.findByEmail(email);
     }
 	
@@ -62,7 +62,7 @@ public class CustomerService {
      *
      * <p>Validates the data in the provided Customer object using a {@link CustomerValidator} object.<p/>
      */
-    Customer create(Customer customer) throws Exception {
+    public Customer create(Customer customer) throws Exception {
         log.info("CustomerService.create() - Creating " + customer.getName());
 
         // Check to make sure the data fits with the parameters in the Customer model and passes validation.
@@ -70,4 +70,26 @@ public class CustomerService {
 
         return crud.create(customer);
     }
+    
+    /**
+     * <p>Deletes the provided Customer object from the application database if found there.<p/>
+     *
+     * @param customer The Customer object to be removed from the application database
+     * @return The Customer object that has been successfully removed from the application database; or null
+     * @throws Exception
+     */
+    public Customer delete(Customer customer) throws Exception {
+        log.info("delete() - Deleting " + customer.toString());
+
+        Customer deletedCustomer = null;
+
+        if (customer.getId() != null) {
+            deletedCustomer = crud.delete(customer);
+        } else {
+            log.info("delete() - No ID was found so can't Delete.");
+        }
+
+        return deletedCustomer;
+    }
+
 }

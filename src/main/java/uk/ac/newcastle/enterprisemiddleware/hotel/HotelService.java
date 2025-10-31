@@ -41,7 +41,7 @@ public class HotelService {
      *
      * @return List of Hotel objects
      */
-    List<Hotel> findAllOrderedByName() {
+    public List<Hotel> findAllOrderedByName() {
         return crud.findAllOrderedByName();
     }
     
@@ -50,7 +50,7 @@ public class HotelService {
      *
      * <p>Validates the data in the provided Hotel object using a {@link HotelValidator} object.<p/>
      */
-    Hotel create(Hotel hotel) throws Exception {
+    public Hotel create(Hotel hotel) throws Exception {
         log.info("HotelService.create() - Creating " + hotel.getName());
 
         // Check to make sure the data fits with the parameters in the Hotel model and passes validation.
@@ -58,4 +58,26 @@ public class HotelService {
 
         return crud.create(hotel);
     }
+    
+    /**
+     * <p>Deletes the provided Hotel object from the application database if found there.<p/>
+     *
+     * @param hotel The Hotel object to be removed from the application database
+     * @return The Hotel object that has been successfully removed from the application database; or null
+     * @throws Exception
+     */
+    public Hotel delete(Hotel hotel) throws Exception {
+        log.info("delete() - Deleting " + hotel.toString());
+
+        Hotel deletedHotel = null;
+
+        if (hotel.getId() != null) {
+            deletedHotel = crud.delete(hotel);
+        } else {
+            log.info("delete() - No ID was found so can't Delete.");
+        }
+
+        return deletedHotel;
+    }
+
 }
