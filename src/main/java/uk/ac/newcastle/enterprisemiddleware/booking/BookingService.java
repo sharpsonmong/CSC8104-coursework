@@ -1,11 +1,18 @@
 package uk.ac.newcastle.enterprisemiddleware.booking;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.logging.Logger;
 
 import javax.enterprise.context.Dependent;
 import javax.inject.Inject;
 import javax.inject.Named;
+import javax.ws.rs.core.Response;
+
+import uk.ac.newcastle.enterprisemiddleware.customer.CustomerService;
+import uk.ac.newcastle.enterprisemiddleware.hotel.HotelService;
+import uk.ac.newcastle.enterprisemiddleware.util.RestServiceException;
 
 
 /**
@@ -25,6 +32,12 @@ public class BookingService {
     
     @Inject
     BookingRepository crud;
+    
+	@Inject
+	CustomerService customerService;
+	
+	@Inject
+	HotelService hotelService;
     
     /**
      * <p>Returns a single Booking object, specified by a Long id.<p/>
@@ -59,9 +72,17 @@ public class BookingService {
      *
      * <p>Validates the data in the provided Booking object using a {@link BookingValidator} object.<p/>
      */
-    Booking create(Booking booking) throws Exception {
+    public Booking create(Booking booking) throws Exception {
         log.info("BookingService.create() - Creating Hotel ID: " + booking.getHotelId() + "Date: "+ booking.getBookingDate());
 
+		if (customerService.findById(booking.getCustomerId()) == null){
+			throw new CustomerIdNotFoundException("Customer id does not exists");
+		}
+		
+		if (hotelService.findById(booking.getHotelId()) == null){
+            throw new HotelIdNotFoundException("Hotel id does not exists");
+		}
+        
         // Check to make sure the data fits with the parameters in the Booking model and passes validation.
         validator.validateBooking(booking);
 

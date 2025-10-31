@@ -42,12 +42,6 @@ public class BookingRestService {
     @Inject
     BookingService service;
     
-	@Inject
-	CustomerService cs;
-	
-	@Inject
-	HotelService hs;
-    
     /**
      * <p>Return all the Bookings. They are sorted alphabetically by name.</p>
      * @return A Response containing a list of Bookings
@@ -122,19 +116,6 @@ public class BookingRestService {
 		    throw new RestServiceException("Bad Request", Response.Status.BAD_REQUEST);
 		}
 		
-		if (cs.findById(booking.getCustomerId()) == null){
-            Map<String, String> responseObj = new HashMap<>();
-            responseObj.put("customerId", "Customer id does not exists");
-            throw new RestServiceException("Bad Request", responseObj, Response.Status.BAD_REQUEST);
-
-		}
-		
-		if (hs.findById(booking.getHotelId()) == null){
-            Map<String, String> responseObj = new HashMap<>();
-            responseObj.put("hotelId", "Hotel id does not exists"); 
-            throw new RestServiceException("Bad Request", responseObj, Response.Status.BAD_REQUEST);
-		}
-		
 		Response.ResponseBuilder builder;
 		
 		try {
@@ -148,7 +129,15 @@ public class BookingRestService {
 		    builder = Response.status(Response.Status.CREATED).entity(booking);
 		
 		
-		} catch (ConstraintViolationException ce) {
+		} catch (CustomerIdNotFoundException cide) {
+            Map<String, String> responseObj = new HashMap<>();
+            responseObj.put("customerId", "Customer id does not exists");
+            throw new RestServiceException("Bad Request", responseObj, Response.Status.BAD_REQUEST);
+		} catch (HotelIdNotFoundException hide) {
+            Map<String, String> responseObj = new HashMap<>();
+            responseObj.put("hotelId", "Hotel id does not exists"); 
+            throw new RestServiceException("Bad Request", responseObj, Response.Status.BAD_REQUEST);
+		}  catch (ConstraintViolationException ce) {
             //Handle bean validation issues
             Map<String, String> responseObj = new HashMap<>();
 
