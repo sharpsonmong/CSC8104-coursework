@@ -1,18 +1,14 @@
 package uk.ac.newcastle.enterprisemiddleware.booking;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.logging.Logger;
 
 import javax.enterprise.context.Dependent;
 import javax.inject.Inject;
 import javax.inject.Named;
-import javax.ws.rs.core.Response;
 
 import uk.ac.newcastle.enterprisemiddleware.customer.CustomerService;
 import uk.ac.newcastle.enterprisemiddleware.hotel.HotelService;
-import uk.ac.newcastle.enterprisemiddleware.util.RestServiceException;
 
 
 /**
