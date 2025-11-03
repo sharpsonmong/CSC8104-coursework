@@ -40,13 +40,15 @@ public class CustomerRestServiceIntegrationTest {
     @Test
     @Order(1)
     public void testCreateCustomer() {
-        given().
+        Response response = given().
                 contentType(ContentType.JSON).
                 body(customer).
         when()
                 .post().
         then().
-                statusCode(201);
+                statusCode(201).
+                extract().response();
+        customer  = response.body().as(Customer.class);
     }
     
     @Test
@@ -133,5 +135,24 @@ public class CustomerRestServiceIntegrationTest {
     	body("reasons.phoneNumber", containsString("contains only digits")).
     	and().body("reasons.email", containsString("must be in the format of name@domain.com")).
     	and().body("reasons.name", containsString("size must be between 1 and 50"));
+    }
+    
+    @Test
+    @Order(7)
+    public void testDeleteCustomer() {
+    	when()
+    	.delete(customer.getId().toString()).
+    	then().
+    	statusCode(204);
+    }
+    
+    @Test
+    @Order(8)
+    public void testDeleteInvalidCustomer() {
+    	when()
+    	.delete("0").
+    	then().
+    	statusCode(404).
+        body(containsString("No Customer with the id"));
     }
 }

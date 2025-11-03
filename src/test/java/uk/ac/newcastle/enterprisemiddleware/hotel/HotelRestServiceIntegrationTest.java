@@ -38,13 +38,15 @@ public class HotelRestServiceIntegrationTest {
     @Test
     @Order(1)
     public void testCreateHotel() {
-        given().
+        Response response = given().
                 contentType(ContentType.JSON).
                 body(hotel).
         when()
                 .post().
         then().
-                statusCode(201);
+                statusCode(201).
+                extract().response();
+        hotel  = response.body().as(Hotel.class);
     }
     
     @Test
@@ -134,5 +136,22 @@ public class HotelRestServiceIntegrationTest {
                 and().body("reasons.name", containsString("size must be between 1 and 50"));
     }
     
-	
+    @Test
+    @Order(7)
+    public void testDeleteHotel() {
+    	when()
+    	.delete(hotel.getId().toString()).
+    	then().
+    	statusCode(204);
+    }
+    
+    @Test
+    @Order(8)
+    public void testDeleteInvalidHotel() {
+    	when()
+    	.delete("0").
+    	then().
+    	statusCode(404).
+        body(containsString("No Hotel with the id"));
+    }
 }
