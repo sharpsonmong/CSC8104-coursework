@@ -70,7 +70,7 @@ public class HotelRepository {
      * @throws ConstraintViolationException, ValidationException, Exception
      */
     Hotel create(Hotel hotel) throws Exception {
-    	log.info("HotelRespository.create() - Creating " + hotel.getName());
+    	log.info("HotelRespository.create() - Creating " + hotel.toString());
     	
     	em.persist(hotel);
     	
@@ -85,7 +85,7 @@ public class HotelRepository {
      * @throws Exception
      */
     Hotel delete(Hotel hotel) throws Exception {
-        log.info("HotelRepository.delete() - Deleting " + hotel.getName());
+        log.info("HotelRepository.delete() - Deleting " + hotel.toString());
 
         if (hotel.getId() != null) {
             /*

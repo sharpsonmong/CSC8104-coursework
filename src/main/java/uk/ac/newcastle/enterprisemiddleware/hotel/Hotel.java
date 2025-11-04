@@ -93,4 +93,11 @@ public class Hotel implements Serializable{
 		this.postcode = postcode;
 	}
     
+	@Override
+	public String toString() {
+		return "Id: " + this.getId() +
+				";Name: " + this.getName() + 
+				";Phone Number: " + this.getPhoneNumber() + 
+				";Postcode: " + this.getPostcode();
+	}
 }

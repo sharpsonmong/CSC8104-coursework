@@ -112,7 +112,7 @@ public class HotelRestService {
             throw new RestServiceException(e);
         }
         
-        log.info("createHotel completed. Hotel = " + hotel);
+        log.info("createHotel completed. Hotel = " + hotel.toString());
         return builder.build();
 		    	
     }
@@ -157,7 +157,7 @@ public class HotelRestService {
             // Handle generic exceptions
             throw new RestServiceException(e);
         }
-        log.info("deleteHotel completed. Hotel = " + hotel);
+        log.info("deleteHotel completed. Hotel = " + hotel.toString());
         return builder.build();
     }
 }

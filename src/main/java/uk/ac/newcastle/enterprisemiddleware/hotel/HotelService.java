@@ -51,7 +51,7 @@ public class HotelService {
      * <p>Validates the data in the provided Hotel object using a {@link HotelValidator} object.<p/>
      */
     public Hotel create(Hotel hotel) throws Exception {
-        log.info("HotelService.create() - Creating " + hotel.getName());
+        log.info("HotelService.create() - Creating " + hotel.toString());
 
         // Check to make sure the data fits with the parameters in the Hotel model and passes validation.
         validator.validateHotel(hotel);
