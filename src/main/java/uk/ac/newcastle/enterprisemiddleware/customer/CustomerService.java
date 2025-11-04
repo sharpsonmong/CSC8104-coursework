@@ -63,7 +63,7 @@ public class CustomerService {
      * <p>Validates the data in the provided Customer object using a {@link CustomerValidator} object.<p/>
      */
     public Customer create(Customer customer) throws Exception {
-        log.info("CustomerService.create() - Creating " + customer.getName());
+        log.info("CustomerService.create() - Creating " + customer.toString());
 
         // Check to make sure the data fits with the parameters in the Customer model and passes validation.
         validator.validateCustomer(customer);

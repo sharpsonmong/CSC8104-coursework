@@ -110,7 +110,7 @@ public class CustomerRestService {
             throw new RestServiceException(e);
         }
         
-        log.info("createCustomer completed. Customer = " + customer);
+        log.info("createCustomer completed. Customer = " + customer.toString());
         return builder.build();
     }
     
@@ -154,7 +154,7 @@ public class CustomerRestService {
             // Handle generic exceptions
             throw new RestServiceException(e);
         }
-        log.info("deleteCustomer completed. Customer = " + customer);
+        log.info("deleteCustomer completed. Customer = " + customer.toString());
         return builder.build();
     }
 }

@@ -70,7 +70,7 @@ public class CustomerRepository {
      * @throws ConstraintViolationException, ValidationException, Exception
      */
     Customer create(Customer customer) throws Exception {
-    	log.info("CustomerRespository.create() - Creating " + customer.getName());
+    	log.info("CustomerRespository.create() - Creating " + customer.toString());
     	
     	em.persist(customer);
     	
@@ -85,7 +85,7 @@ public class CustomerRepository {
      * @throws Exception
      */
     Customer delete(Customer customer) throws Exception {
-        log.info("CustomerRepository.delete() - Deleting " + customer.getName());
+        log.info("CustomerRepository.delete() - Deleting " + customer.toString());
 
         if (customer.getId() != null) {
             /*

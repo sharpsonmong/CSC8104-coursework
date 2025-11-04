@@ -1,6 +1,7 @@
 package uk.ac.newcastle.enterprisemiddleware.customer;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -90,5 +91,27 @@ public class Customer implements Serializable{
 	public void setPhoneNumber(String phoneNumber) {
 		this.phoneNumber = phoneNumber;
 	}
-
+	
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Customer)) return false;
+        Customer customer = (Customer) o;
+        return name.equals(customer.name)  &&
+        		email.equals(customer.email) &&
+        		phoneNumber.equals(customer.phoneNumber);
+    }
+    
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, email, phoneNumber);
+    }
+    
+    @Override
+    public String toString() {
+    	return "Id: " + this.getId() + 
+    			";Name: " + this.getName() + 
+    			";Email: " + this.getEmail() +
+    			";Phone Number: " + this.getPhoneNumber();
+    }
 }
