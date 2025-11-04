@@ -41,7 +41,7 @@ public class BookingService {
      * @param id The id field of the Booking to be returned
      * @return The Booking with the specified id
      */
-    Booking findById(Long id) {
+    public Booking findById(Long id) {
         return crud.findById(id);
     }
     
@@ -50,7 +50,7 @@ public class BookingService {
      *
      * @return List of Booking objects
      */
-    List<Booking> findAllOrderedByDate() {
+    public List<Booking> findAllOrderedByDate() {
         return crud.findAllOrderedByDate();
     }
     
@@ -59,7 +59,7 @@ public class BookingService {
      *
      * @return List of Booking objects
      */
-    List<Booking> findAllByCustomerId(Long id) {
+    public List<Booking> findAllByCustomerId(Long id) {
         return crud.findAllByCustomerId(id);
     }
     
@@ -92,7 +92,7 @@ public class BookingService {
      * @return The Booking object that has been successfully removed from the application database; or null
      * @throws Exception
      */
-    Booking delete(Booking booking) throws Exception {
+    public Booking delete(Booking booking) throws Exception {
         log.info("delete() - Deleting " + booking.toString());
 
         Booking deletedBooking = null;
