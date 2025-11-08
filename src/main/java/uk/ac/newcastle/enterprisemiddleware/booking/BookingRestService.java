@@ -98,7 +98,7 @@ public class BookingRestService {
      * @throws Exception if the Booking object failed the validator
      */
     @POST
-    @Operation(description = "Add a new Booking to the database")
+    @Operation(summary = "Create a new Booking", description = "Add a new Booking to the database")
     @APIResponses(value = {
     		@APIResponse(responseCode = "201", description = "Booking created successfully."),
             @APIResponse(responseCode = "400", description = "Invalid Booking supplied in request body"),
@@ -152,7 +152,7 @@ public class BookingRestService {
  
         } catch (Exception e) {
             // Handle generic exceptions
-        	log.info(e.getClass().getName());
+        	e.printStackTrace();
             throw new RestServiceException(e);
         }
         
@@ -171,7 +171,7 @@ public class BookingRestService {
      */
     @DELETE
     @Path("/{id:[0-9]+}")
-    @Operation(description = "Delete a Booking from the database")
+    @Operation(summary = "Delete a Booking by id", description = "Delete a Booking from the database")
     @APIResponses(value = {
             @APIResponse(responseCode = "204", description = "The booking has been successfully deleted"),
             @APIResponse(responseCode = "404", description = "Booking with id not found"),
@@ -199,6 +199,7 @@ public class BookingRestService {
 
         } catch (Exception e) {
             // Handle generic exceptions
+        	e.printStackTrace();
             throw new RestServiceException(e);
         }
         log.info("deleteBooking completed. Booking = " + booking);

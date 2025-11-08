@@ -62,7 +62,7 @@ public class CustomerRestService {
      * @throws Exception if the Customer object failed the validator
      */
     @POST
-    @Operation(description = "Add a new Customer to the database")
+    @Operation(summary = "Create a new Custoemr", description = "Add a new Customer to the database")
     @APIResponses(value = {
             @APIResponse(responseCode = "201", description = "Customer created successfully."),
             @APIResponse(responseCode = "400", description = "Invalid Customer supplied in request body"),
@@ -107,6 +107,7 @@ public class CustomerRestService {
             throw new RestServiceException("Bad Request", responseObj, Response.Status.CONFLICT, e);
         } catch (Exception e) {
             // Handle generic exceptions
+        	e.printStackTrace();
             throw new RestServiceException(e);
         }
         
@@ -124,7 +125,7 @@ public class CustomerRestService {
      */
     @DELETE
     @Path("/{id:[0-9]+}")
-    @Operation(description = "Delete a Customer from the database")
+    @Operation(summary = "Delete a Customer by id", description = "Delete a Customer from the database")
     @APIResponses(value = {
             @APIResponse(responseCode = "204", description = "The customer has been successfully deleted"),
             @APIResponse(responseCode = "404", description = "Customer with id not found"),
@@ -152,6 +153,7 @@ public class CustomerRestService {
 
         } catch (Exception e) {
             // Handle generic exceptions
+        	e.printStackTrace();
             throw new RestServiceException(e);
         }
         log.info("deleteCustomer completed. Customer = " + customer.toString());

@@ -63,7 +63,7 @@ public class HotelRestService {
      * @throws Exception if the Hotel object failed the validator
      */
     @POST
-    @Operation(description = "Add a new Hotel to the database")
+    @Operation(summary = "Create a new Hotel", description = "Add a new Hotel to the database")
     @APIResponses(value = {
             @APIResponse(responseCode = "201", description = "Hotel created successfully."),
             @APIResponse(responseCode = "400", description = "Invalid Hotel supplied in request body"),
@@ -109,6 +109,7 @@ public class HotelRestService {
  
         } catch (Exception e) {
             // Handle generic exceptions
+        	e.printStackTrace();
             throw new RestServiceException(e);
         }
         
@@ -127,7 +128,7 @@ public class HotelRestService {
      */
     @DELETE
     @Path("/{id:[0-9]+}")
-    @Operation(description = "Delete a Hotel from the database")
+    @Operation(summary = "Delete a Hotel by id", description = "Delete a Hotel from the database")
     @APIResponses(value = {
             @APIResponse(responseCode = "204", description = "The hotel has been successfully deleted"),
             @APIResponse(responseCode = "404", description = "Hotel with id not found"),
@@ -155,6 +156,7 @@ public class HotelRestService {
 
         } catch (Exception e) {
             // Handle generic exceptions
+        	e.printStackTrace();
             throw new RestServiceException(e);
         }
         log.info("deleteHotel completed. Hotel = " + hotel.toString());
