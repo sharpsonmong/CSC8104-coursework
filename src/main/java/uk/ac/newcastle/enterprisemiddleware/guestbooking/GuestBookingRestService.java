@@ -49,7 +49,7 @@ public class GuestBookingRestService {
 	CustomerService customerService;
 	
 	@POST
-    @Operation(description = "Add a new Booking as guest to the database")
+    @Operation(summary = "Create a new GuestBooking", description = "Add a new Booking as guest to the database")
     @APIResponses(value = {
             @APIResponse(responseCode = "201", description = "Booking created successfully."),
             @APIResponse(responseCode = "400", description = "Invalid Guest Booking supplied in request body"),
@@ -91,6 +91,7 @@ public class GuestBookingRestService {
             Map<String, String> responseObj = new HashMap<>();
 
             for (ConstraintViolation<?> violation : ce.getConstraintViolations()) {
+            	log.info(violation.getRootBeanClass().getSimpleName() + "Constraint Violation");
                 responseObj.put(violation.getPropertyPath().toString(), violation.getMessage());
             }
     		userTransaction.rollback();
