@@ -11,20 +11,18 @@ import javax.ws.rs.core.Response;
 
 import org.eclipse.microprofile.rest.client.inject.RegisterRestClient;
 
-import uk.ac.newcastle.enterprisemiddleware.customer.Customer;
-
 @Path("/customers")
 @RegisterRestClient(configKey = "taxi-api")
 public interface TaxiAgentService {
 	
 	@GET
-	List<Customer> getCustomer();
+	List<TaxiAgent> getTaxiAgent();
 	
 	@POST
-	Customer createCustomer(Customer customer);
+	TaxiAgent createTaxiAgent(TaxiAgent taxiAgent);
 	
 	@DELETE
 	@Path("/{id:[0-9]+}")
-	Response deleteCustomer(@PathParam("id") Long id);
+	Response deleteTaxiAgent(@PathParam("id") Long id);
 	
 }
