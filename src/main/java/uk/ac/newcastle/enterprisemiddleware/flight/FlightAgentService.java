@@ -18,13 +18,13 @@ import uk.ac.newcastle.enterprisemiddleware.customer.Customer;
 public interface FlightAgentService {
 	
 	@GET
-	List<Customer> getCustomer();
+	List<FlightAgent> getFlightAgent();
 	
 	@POST
-	Customer createCustomer(Customer customer);
+	FlightAgent createFlightAgent(FlightAgent flightAgent);
 	
 	@DELETE
 	@Path("/{id:[0-9]+}")
-	Response deleteCustomer(@PathParam("id") Long id);
+	Response deleteFlightAgent(@PathParam("id") Long id);
 	
 }
