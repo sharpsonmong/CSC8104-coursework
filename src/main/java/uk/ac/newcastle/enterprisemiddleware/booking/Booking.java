@@ -14,6 +14,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import uk.ac.newcastle.enterprisemiddleware.customer.Customer;
 import uk.ac.newcastle.enterprisemiddleware.hotel.Hotel;
+import uk.ac.newcastle.enterprisemiddleware.travelagent.TravelAgentBooking;
 
 
 /**
@@ -52,8 +53,13 @@ public class Booking implements Serializable {
     @JoinColumn(name = "customer_id", insertable=false, updatable=false)
     @JsonIgnore
     private Customer customer;
-	
-    @Id
+    
+    @OneToOne
+    @JoinColumn(name = "id", insertable=false, updatable=false)
+    @JsonIgnore
+    private TravelAgentBooking travelAgentBooking;
+
+	@Id
     @SequenceGenerator(name = "book_seq", sequenceName = "book_seq", initialValue = 1, allocationSize=1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator="book_seq")
     private Long id;
@@ -87,6 +93,14 @@ public class Booking implements Serializable {
 	public void setCustomer(Customer customer) {
 		this.customer = customer;
 	}
+	
+    public TravelAgentBooking getTravelAgentBooking() {
+		return travelAgentBooking;
+	}
+
+	public void setTravelAgentBooking(TravelAgentBooking travelAgentBooking) {
+		this.travelAgentBooking = travelAgentBooking;
+	}
 
 	public Long getId() {
 		return id;
@@ -119,4 +133,13 @@ public class Booking implements Serializable {
 	public void setBookingDate(Date bookingDate) {
 		this.bookingDate = bookingDate;
 	}
+	
+	@Override
+	public String toString() {
+    	return "Id: " + this.getId() + 
+    			";Customer Id: " + this.getCustomerId() + 
+    			";Hotel Id: " + this.getHotelId() +
+    			";Booking Date: " + this.getBookingDate();
+	}
+
 }

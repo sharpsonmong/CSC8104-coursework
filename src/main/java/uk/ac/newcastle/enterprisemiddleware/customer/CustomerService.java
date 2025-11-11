@@ -7,6 +7,10 @@ import javax.enterprise.context.Dependent;
 import javax.inject.Inject;
 import javax.inject.Named;
 
+import uk.ac.newcastle.enterprisemiddleware.travelagent.TravelAgentBooking;
+import uk.ac.newcastle.enterprisemiddleware.travelagent.TravelAgentBookingService;
+import uk.ac.newcastle.enterprisemiddleware.travelagent.TravelAgentService;
+
 /**
  * <p>This Service assumes the Control responsibility in the ECB pattern.</p>
  *
@@ -25,6 +29,10 @@ public class CustomerService {
     
     @Inject
     CustomerRepository crud;
+    
+    @Inject
+    TravelAgentService travelAgentService;
+
     
     /**
      * <p>Returns a single Customer object, specified by a Long id.<p/>
@@ -84,7 +92,14 @@ public class CustomerService {
         Customer deletedCustomer = null;
 
         if (customer.getId() != null) {
-            deletedCustomer = crud.delete(customer);
+        	List<TravelAgentBooking> travelAgentBookings = customer.getTravelAgentBooking();
+        	if (travelAgentBookings != null) {
+        		for(TravelAgentBooking booking: travelAgentBookings) {
+        			log.info(booking.toString());	
+        			travelAgentService.delete(booking);
+        		}
+        	}
+        	deletedCustomer = crud.delete(customer);
         } else {
             log.info("delete() - No ID was found so can't Delete.");
         }

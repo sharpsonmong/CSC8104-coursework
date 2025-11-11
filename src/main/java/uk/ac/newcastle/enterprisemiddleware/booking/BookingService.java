@@ -9,6 +9,9 @@ import javax.inject.Named;
 
 import uk.ac.newcastle.enterprisemiddleware.customer.CustomerService;
 import uk.ac.newcastle.enterprisemiddleware.hotel.HotelService;
+import uk.ac.newcastle.enterprisemiddleware.travelagent.TravelAgentBooking;
+import uk.ac.newcastle.enterprisemiddleware.travelagent.TravelAgentBookingService;
+import uk.ac.newcastle.enterprisemiddleware.travelagent.TravelAgentService;
 
 
 /**
@@ -34,6 +37,10 @@ public class BookingService {
 	
 	@Inject
 	HotelService hotelService;
+	
+    @Inject
+    TravelAgentService travelAgentService;
+    
     
     /**
      * <p>Returns a single Booking object, specified by a Long id.<p/>
@@ -93,11 +100,17 @@ public class BookingService {
      * @throws Exception
      */
     public Booking delete(Booking booking) throws Exception {
-        log.info("delete() - Deleting " + booking.toString());
+        log.info("Booking delete() - Deleting " + booking.toString());
 
         Booking deletedBooking = null;
 
         if (booking.getId() != null) {
+        	TravelAgentBooking travelAgentBooking = booking.getTravelAgentBooking();
+        	if (travelAgentBooking != null) {
+        		log.info(travelAgentBooking.toString());        		
+        		travelAgentService.delete(travelAgentBooking);
+        	}
+
             deletedBooking = crud.delete(booking);
         } else {
             log.info("delete() - No ID was found so can't Delete.");

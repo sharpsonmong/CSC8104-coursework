@@ -1,20 +1,30 @@
 package uk.ac.newcastle.enterprisemiddleware.hotel;
 
 import java.io.Serializable;
+import java.util.List;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 import javax.persistence.UniqueConstraint;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
+
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import uk.ac.newcastle.enterprisemiddleware.booking.Booking;
 
 
 /**
@@ -39,7 +49,13 @@ public class Hotel implements Serializable{
     public static final String FIND_BY_EMAIL = "Hotel.findByPhoneNumber";
 
 
-    @Id
+    @OneToMany
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    @JoinColumn(name = "hotel_id", insertable=false, updatable=false)
+    @JsonIgnore
+    private List<Booking> bookings;
+
+	@Id
     @SequenceGenerator(name = "hotel_seq", sequenceName = "hotel_seq", initialValue = 1, allocationSize=1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator="hotel_seq")
     private Long id;
@@ -60,6 +76,14 @@ public class Hotel implements Serializable{
     @Pattern(regexp = "[A-Za-z0-9]+", message = "Postcode must be non-empty alpha-numerical string and is 6 characters")
     @Column(name = "postcode")
     private String postcode;
+    
+    public List<Booking> getBookings() {
+		return bookings;
+	}
+
+	public void setBookings(List<Booking> bookings) {
+		this.bookings = bookings;
+	}
 
 	public Long getId() {
 		return id;
