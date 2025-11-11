@@ -3,6 +3,7 @@ package uk.ac.newcastle.enterprisemiddleware.flight;
 import java.util.Date;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class FlightBooking {
 	
@@ -24,6 +25,7 @@ public class FlightBooking {
 	public void setCustomerId(Long customerId) {
 		this.customerId = customerId;
 	}
+	@JsonProperty("hotelId")
 	public Long getFlightId() {
 		return flightId;
 	}
@@ -37,5 +39,10 @@ public class FlightBooking {
 		this.bookingDate = bookingDate;
 	}
 
-
+	@Override
+	public String toString() {
+		return "customerId: " + this.getCustomerId() +
+				"flightId: " + this.getFlightId() +
+				"bookingDate: " + this.getBookingDate(); 
+	}
 }

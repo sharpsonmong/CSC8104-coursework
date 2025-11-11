@@ -16,7 +16,7 @@ import org.eclipse.microprofile.rest.client.inject.RegisterRestClient;
 public interface FlightBookingService {
 
 	@GET
-	@Path("/customer-id/{id:[0-9]+}")
+	@Path("/customer/{id:[0-9]+}")
 	List<FlightBooking> getBooking(@PathParam("id") Long id);
 	
 	@POST
