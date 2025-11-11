@@ -14,7 +14,6 @@ import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
-import org.junit.jupiter.api.parallel.Isolated;
 
 import static org.hamcrest.CoreMatchers.containsString;
 
@@ -31,7 +30,6 @@ import uk.ac.newcastle.enterprisemiddleware.hotel.Hotel;
 import uk.ac.newcastle.enterprisemiddleware.hotel.HotelService;
 
 @QuarkusTest
-@Isolated
 @TestHTTPEndpoint(GuestBookingRestService.class)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 @QuarkusTestResource(H2DatabaseTestResource.class)
@@ -39,7 +37,7 @@ public class GuestBookingRestServiceIntegrationTest {
 
 	@Inject
 	private UserTransaction userTransaction;
-
+	
 	@Inject
 	private HotelService HS;
 	
@@ -59,7 +57,7 @@ public class GuestBookingRestServiceIntegrationTest {
 	
 	@Test
     @Order(1)
-    public void testCreateBooking() {
+    public void testCreateBooking() throws Exception {
 		customer1 = new Customer();
 		customer1.setName("Test");
 		customer1.setEmail("valid22@email.com");
@@ -76,8 +74,9 @@ public class GuestBookingRestServiceIntegrationTest {
     		userTransaction.commit();
     	} catch(Exception e) {
     		e.printStackTrace();
+    		userTransaction.rollback();
     	}
-    	
+
 		try {
 			date = formatter.parse("2030-01-01");
 		} catch (ParseException e) {
@@ -170,7 +169,7 @@ public class GuestBookingRestServiceIntegrationTest {
 	
 	@Test
     @Order(4)
-    public void testInvalidBookingDate() {
+    public void testInvalidBookingDate() throws Exception{
 		customer2 = new Customer();
 		customer2.setName("Test");
 		customer2.setEmail("valid222@email.com");
@@ -199,13 +198,22 @@ public class GuestBookingRestServiceIntegrationTest {
 		
     	try {
     		userTransaction.begin();
-    		
-    		CS.delete(customer1);    		
-    		HS.delete(hotel);
-    		
+    		CS.delete(customer1);
+    		CS.delete(customer2);
     		userTransaction.commit();
     	} catch(Exception e) {
     		e.printStackTrace();
+    		userTransaction.rollback();
     	}
+    	
+    	try {
+    		userTransaction.begin();
+    		HS.delete(hotel);    		
+    		userTransaction.commit();
+    	} catch(Exception e) {
+    		e.printStackTrace();
+    		userTransaction.rollback();
+    	}
+    	
 	}
 }

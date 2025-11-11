@@ -8,8 +8,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.logging.Logger;
 
 import javax.inject.Inject;
+import javax.inject.Named;
 import javax.transaction.UserTransaction;
 
 import static org.hamcrest.CoreMatchers.containsString;
@@ -35,11 +37,14 @@ import uk.ac.newcastle.enterprisemiddleware.hotel.HotelService;
 
 @QuarkusTest
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-@Isolated
 @TestHTTPEndpoint(BookingRestService.class)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 @QuarkusTestResource(H2DatabaseTestResource.class)
 public class BookingRestServiceIntegrationTest {
+	
+	@Inject
+	@Named("logger")
+	Logger log;
 
 	@Inject
 	private UserTransaction userTransaction;
@@ -97,7 +102,7 @@ public class BookingRestServiceIntegrationTest {
 	 
     @Test
     @Order(1)
-    public void testCreateBooking() {
+    public void testCreateBooking() throws Exception {
     	try {
     		userTransaction.begin();
     		
@@ -110,6 +115,7 @@ public class BookingRestServiceIntegrationTest {
     		userTransaction.commit();
     	} catch(Exception e) {
     		e.printStackTrace();
+    		userTransaction.rollback();
     	}
     	
 		booking1.setCustomerId(customer1.getId());
@@ -221,8 +227,8 @@ public class BookingRestServiceIntegrationTest {
     		userTransaction.commit();
     	} catch(Exception e) {
     		e.printStackTrace();
+    		userTransaction.rollback();
     	}
-
 
     	when()
                 .get("customer-id/"+ customer1.getId()).
@@ -240,6 +246,7 @@ public class BookingRestServiceIntegrationTest {
         	userTransaction.commit();
     	} catch(Exception e) {
     		e.printStackTrace();
+    		userTransaction.rollback();
     	}
 
     	Response response = when()
@@ -351,13 +358,22 @@ public class BookingRestServiceIntegrationTest {
     }
     
     @Test
-    @Order(100)
-    public void cleanUp() {
+    @Order(12)
+    public void cleanUp() throws Exception{
     	try {
     		userTransaction.begin();
     		
     		CS.delete(customer1);
     		CS.delete(customer2);
+    		
+    		userTransaction.commit();
+    	} catch(Exception e) {
+    		e.printStackTrace();
+    		userTransaction.rollback();
+    	}
+    	
+    	try {
+    		userTransaction.begin();
     		
     		HS.delete(hotel1);
     		HS.delete(hotel2);
@@ -365,6 +381,7 @@ public class BookingRestServiceIntegrationTest {
     		userTransaction.commit();
     	} catch(Exception e) {
     		e.printStackTrace();
+    		userTransaction.rollback();
     	}
     }
     
